@@ -1,0 +1,114 @@
+import React, { useState } from 'react';
+
+const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+      setIsMenuOpen(false);
+    }
+  };
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 bg-gray-900/95 backdrop-blur-sm shadow-lg">
+      <nav className="container mx-auto px-6 py-4">
+        <div className="flex items-center justify-between">
+          <div className="text-2xl font-bold text-white">
+            My <span className="text-blue-500">Portfolio</span>
+          </div>
+
+          {/* Desktop Menu */}
+          <div className="hidden md:flex space-x-8">
+            <button
+              onClick={() => scrollToSection('home')}
+              className="text-gray-300 hover:text-blue-500 transition-colors duration-300"
+            >
+              Home
+            </button>
+            <button
+              onClick={() => scrollToSection('porto-muse')}
+              className="text-gray-300 hover:text-blue-500 transition-colors duration-300"
+            >
+              Porto Muse
+            </button>
+            <button
+              onClick={() => scrollToSection('porto-editing')}
+              className="text-gray-300 hover:text-blue-500 transition-colors duration-300"
+            >
+              Porto Editing
+            </button>
+            <button
+              onClick={() => scrollToSection('projects')}
+              className="text-gray-300 hover:text-blue-500 transition-colors duration-300"
+            >
+              Projects
+            </button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="md:hidden text-white focus:outline-none"
+          >
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              {isMenuOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <div className="md:hidden mt-4 pb-4">
+            <button
+              onClick={() => scrollToSection('home')}
+              className="block w-full text-left py-2 text-gray-300 hover:text-blue-500 transition-colors duration-300"
+            >
+              Home
+            </button>
+            <button
+              onClick={() => scrollToSection('porto-muse')}
+              className="block w-full text-left py-2 text-gray-300 hover:text-blue-500 transition-colors duration-300"
+            >
+              Porto Muse
+            </button>
+            <button
+              onClick={() => scrollToSection('porto-editing')}
+              className="block w-full text-left py-2 text-gray-300 hover:text-blue-500 transition-colors duration-300"
+            >
+              Porto Editing
+            </button>
+            <button
+              onClick={() => scrollToSection('projects')}
+              className="block w-full text-left py-2 text-gray-300 hover:text-blue-500 transition-colors duration-300"
+            >
+              Projects
+            </button>
+          </div>
+        )}
+      </nav>
+    </header>
+  );
+};
+
+export default Header;
